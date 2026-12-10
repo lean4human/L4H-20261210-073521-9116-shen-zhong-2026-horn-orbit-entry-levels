@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073521-9116-shen-zhong-2026-horn-orbit-entry-levels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every positive integer occur as the first Parrilo level of a positive diagonal scaling of the Horn matrix? That is, for every integer $r\\ge 1$, does there exist a positive diagonal matrix $D$ such that\n$$DHD\\in K_5^{(r)}\\setminus K_5^{(r-1)}\\,?$$\nBy nesting of the cones, this is equivalent to $\\min\\{k\\ge 0:DHD\\in K_5^{(k)}\\}=r$.",
+          "title": "Every positive Parrilo entry level on the unshifted Horn orbit",
+          "value": "A positive answer gives a separator at each adjacent step in dimension five, using only unshifted positive diagonal scalings of the same Horn matrix."
+        },
+        "zh": {
+          "statement": "对 Horn 矩阵作正对角缩放，能否使它首次进入 Parrilo 层级的层数取遍所有正整数？也就是说，对每个整数 $r\\ge 1$，是否存在正对角矩阵 $D$，使得\n$$DHD\\in K_5^{(r)}\\setminus K_5^{(r-1)}\\,?$$\n由各层锥的嵌套性，这等价于 $\\min\\{k\\ge 0:DHD\\in K_5^{(k)}\\}=r$。",
+          "title": "未平移 Horn 矩阵轨道的 Parrilo 首入层能否取遍正整数",
+          "value": "肯定答案会为五维 Parrilo 层级的每对相邻锥给出分离矩阵，所有见证都由同一个 Horn 矩阵作未平移的正对角缩放得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jiachen Shen",
+          "Hui Zhong"
+        ],
+        "locator": "§15 (Conclusions), first question, printed and PDF p. 31.",
+        "path": "README.md",
+        "prior_credit": "Jiachen Shen and Hui Zhong posed the entry-level question and proved unbounded recurrence in Theorem 8.1. The cited TrureTuring declaration proves attainment at every positive level with a rational one-coordinate scaling.",
+        "revision": "8d03537e7ee8f27e4ef50ad3ced6d899706078d1",
+        "sha256": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d"
+      },
+      "state": "preparing",
+      "target_digest": "50140552afbc41e8bd2f136c26ba4ece943e3f966978d2416b807f29924e6995"
+    }
+  }
 }
