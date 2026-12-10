@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every integer $r\\ge 1$, does there exist a positive diagonal matrix $D$ such that",
+      "id": "positive-level",
+      "lean_fragment": "  ∀ r : ℕ, 1 ≤ r → ∃ d : Fin 5 → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scaling is $DHD$ with $D=\\operatorname{diag}(d_1,\\ldots,d_5)$ and all $d_i>0$.",
+      "id": "positive-diagonal",
+      "lean_fragment": "noncomputable def shenZhongHornScaling (d : Fin 5 → ℝ) : Matrix (Fin 5) (Fin 5) ℝ :=\n  fun i j => d i * shenZhongHornMatrix i j * d j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lean orders the five coordinates as $(1,3,5,2,4)$ in the paper's labels, so the cyclically adjacent off-diagonal entries are $-1$. Simultaneous row and column relabeling preserves cone membership.",
+      "id": "horn-coordinates",
+      "lean_fragment": "noncomputable def shenZhongHornMatrix : Matrix (Fin 5) (Fin 5) ℝ :=\n  fun i j => if i + 1 = j ∨ j + 1 = i then -1 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real symmetric matrix $M$ belongs to $K_5^{(k)}$ if the following polynomial is a finite sum of squares of real polynomials:\n$$\\left(\\sum_{i=1}^5 x_i^2\\right)^k \\left(\\sum_{i,j=1}^5 M_{ij}x_i^2x_j^2\\right).$$",
+      "id": "parrilo-membership",
+      "lean_fragment": "def shenZhongParriloMember (r : ℕ) (M : Matrix (Fin 5) (Fin 5) ℝ) : Prop :=\n  M.IsSymm ∧ IsSumSq (expand 2\n    ((∑ i : Fin 5, (X i : MvPolynomial (Fin 5) ℝ)) ^ r *\n      (∑ i : Fin 5, ∑ j : Fin 5, C (M i j) * X i * X j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$DHD\\in K_5^{(r)}\\setminus K_5^{(r-1)}\\,?$$\nBy nesting of the cones, this is equivalent to $\\min\\{k\\ge 0:DHD\\in K_5^{(k)}\\}=r$.",
+      "id": "exact-entry-level",
+      "lean_fragment": "      shenZhongParriloMember r (shenZhongHornScaling d) ∧\n      ¬ shenZhongParriloMember (r - 1) (shenZhongHornScaling d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8d03537e7ee8f27e4ef50ad3ced6d899706078d1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for one unshifted positive diagonal scaling at each prescribed positive level, with membership there and exclusion at the immediate predecessor.",
+      "credit": "Jiachen Shen and Hui Zhong pose the question in §15 of arXiv:2608.27743v1. Their Theorem 8.1 proves unbounded recurrence. The pinned TrureTuring result proves every positive level is attained.",
+      "motivation": "A positive diagonal congruence preserves copositivity and can change the first level at which a Horn matrix scaling has a Parrilo sum-of-squares certificate.",
+      "statement": "Does every positive integer occur as the first Parrilo level of a positive diagonal scaling of the Horn matrix? That is, for every integer $r\\ge 1$, does there exist a positive diagonal matrix $D$ such that\n$$DHD\\in K_5^{(r)}\\setminus K_5^{(r-1)}\\,?$$\nBy nesting of the cones, this is equivalent to $\\min\\{k\\ge 0:DHD\\in K_5^{(k)}\\}=r$.",
+      "title": "Every positive Parrilo entry level on the unshifted Horn orbit"
+    },
+    "zh": {
+      "contribution": "对每个指定的正整数层，形式化命题要求一个未经平移的正对角缩放，使同一个缩放矩阵进入该层并排除其紧邻的前一层。",
+      "credit": "Jiachen Shen 与 Hui Zhong 在 arXiv:2608.27743v1 第 15 节提出此问，并在定理 8.1 证明严格相邻层在任意高处反复出现。固定的 TrureTuring 声明证明每个正整数层均可达到。",
+      "motivation": "正对角合同变换保持余正性，也能改变 Horn 矩阵缩放首次取得 Parrilo 平方和证书的层数。",
+      "statement": "对 Horn 矩阵作正对角缩放，能否使它首次进入 Parrilo 层级的层数取遍所有正整数？也就是说，对每个整数 $r\\ge 1$，是否存在正对角矩阵 $D$，使得\n$$DHD\\in K_5^{(r)}\\setminus K_5^{(r-1)}\\,?$$\n由各层锥的嵌套性，这等价于 $\\min\\{k\\ge 0:DHD\\in K_5^{(k)}\\}=r$。",
+      "title": "未平移 Horn 矩阵轨道的 Parrilo 首入层能否取遍正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073521-9116-shen-zhong-2026-horn-orbit-entry-levels",
+  "review_scope": {
+    "boundary_cases": "Level 1 has predecessor 0, the exponent zero gives multiplier one, and zero diagonal entries are excluded by the pointwise strict inequality.",
+    "correspondence": {
+      "conclusion": "The same scaling must be in the r-th cone and outside the (r−1)-th cone. By nesting this is equivalent to the minimum entry level being r.",
+      "correspondence": "The vertex order (1,3,5,2,4) identifies the Lean Horn matrix with the paper matrix. Expansion by 2 gives the same squared variable exponents. Membership and nonmembership encode the same minimum test.",
+      "definitions": "Equations (2)–(3) define the real symmetric Parrilo cone and Conventions 2.1–2.2 give the Horn matrix and positive diagonal congruence.",
+      "hypotheses": "Each r is a natural number with r ≥ 1. The witness provides one strictly positive real number for each of the five diagonal entries.",
+      "reviewer": "site-review-eaOwAgpT637H90RMZ63Flkv-IV43So05DffgPB1Yls4",
+      "scope": "The target covers the first question of §15 and its restatements in Remark 8.2 and §11. The shifted examples, coefficient cones and graph bounds have separate mathematical hypotheses.",
+      "source_statement": "Shen and Zhong ask in §15, first question, whether the minimum entry-level map for positive diagonal scalings DHD attains every positive integer."
+    },
+    "dependencies": "Cone nesting follows by multiplication by a sum of squares. Relabeling both matrix axes corresponds to an invertible renaming of polynomial variables and preserves membership.",
+    "domains": "Lean uses ℕ for the hierarchy index, Fin 5 for matrix and polynomial indices, and ℝ for diagonal entries and polynomial coefficients.",
+    "nonvacuity": "The identity diagonal lies in the witness domain and supplies the classical level-one separator from Convention 2.1. The assertion covers each prescribed positive level.",
+    "preparer": "site-publication-8d03537e7ee8f27e4ef50ad3ced6d899706078d1",
+    "reviewer": "site-review-eaOwAgpT637H90RMZ63Flkv-IV43So05DffgPB1Yls4",
+    "source_sha256": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d",
+    "target_digest": "50140552afbc41e8bd2f136c26ba4ece943e3f966978d2416b807f29924e6995"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jiachen Shen",
+      "Hui Zhong"
+    ],
+    "locator": "§15 (Conclusions), first question, printed and PDF p. 31.",
+    "path": "README.md",
+    "prior_credit": "Jiachen Shen and Hui Zhong posed the entry-level question and proved unbounded recurrence in Theorem 8.1. The cited TrureTuring declaration proves attainment at every positive level with a rational one-coordinate scaling.",
+    "revision": "8d03537e7ee8f27e4ef50ad3ced6d899706078d1",
+    "sha256": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d"
+  },
+  "source_digest": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d",
+  "sources": {
+    "README.md": {
+      "sha256": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen MvPolynomial\n\n/-- Horn matrix in coordinates with negative entries on the edges of the five-cycle. -/\nnoncomputable def shenZhongHornMatrix : Matrix (Fin 5) (Fin 5) ℝ :=\n  fun i j => if i + 1 = j ∨ j + 1 = i then -1 else 1\n\n/-- The entries of the congruence by the diagonal with entries d. -/\nnoncomputable def shenZhongHornScaling (d : Fin 5 → ℝ) : Matrix (Fin 5) (Fin 5) ℝ :=\n  fun i j => d i * shenZhongHornMatrix i j * d j\n\n/-- Substitute X_i^2 for X_i in the product of the multiplier and the quadratic form. -/\ndef shenZhongParriloMember (r : ℕ) (M : Matrix (Fin 5) (Fin 5) ℝ) : Prop :=\n  M.IsSymm ∧ IsSumSq (expand 2\n    ((∑ i : Fin 5, (X i : MvPolynomial (Fin 5) ℝ)) ^ r *\n      (∑ i : Fin 5, ∑ j : Fin 5, C (M i j) * X i * X j)))\n\n/-- Every positive level is the first level of some positive diagonal Horn scaling. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r → ∃ d : Fin 5 → ℝ,\n    (∀ i, 0 < d i) ∧\n      shenZhongParriloMember r (shenZhongHornScaling d) ∧\n      ¬ shenZhongParriloMember (r - 1) (shenZhongHornScaling d)\n",
+    "state": "preparing",
+    "target_digest": "50140552afbc41e8bd2f136c26ba4ece943e3f966978d2416b807f29924e6995"
+  },
+  "target_id": "proposition"
+}
