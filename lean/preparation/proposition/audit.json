@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At r = 1 the predecessor is level zero. The guard rules out r = 0 before natural-number subtraction is used.",
+      "clause": "positive-level",
+      "conclusion": "For each permitted level a witness must attain that very level. The following conjuncts specify the upper membership and the lower exclusion.",
+      "definitions": "A hierarchy level is a natural number in equation (3). An integer satisfying r ≥ 1 has the same domain as the Lean binder with its guard.",
+      "dependencies": "The order domain is set by equation (3), the positive diagonal domain by Convention 2.2 and the universal question by §15.",
+      "hypotheses": "The guard is 1 ≤ r. Every positive integer is covered and the witness is a real-valued function on exactly five indices.",
+      "nonvacuity": "The level domain contains 1. Convention 2.1 identifies the unscaled Horn matrix as a classical witness at that level.",
+      "quantifiers": "The quantifier order is universal in r and existential in D after r is fixed. The five diagonal entries may depend on r.",
+      "scope_and_credit": "Shen and Zhong pose the every-level question in §15. Their Theorem 8.1 supplies levels greater than an arbitrary cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coordinate fails the strict inequality. All five coordinates equal to one produce the unscaled Horn matrix.",
+      "clause": "positive-diagonal",
+      "conclusion": "Both cone tests use the same shenZhongHornScaling d. The scaled matrix includes only the two diagonal factors and H.",
+      "definitions": "The (i,j) entry of DHD is dᵢHᵢⱼdⱼ. The Lean scaling definition forms exactly this product at each pair of indices.",
+      "dependencies": "The multiplication of real entries realizes Convention 2.2. Simultaneous relabeling transports the five diagonal positions along with H.",
+      "hypotheses": "Convention 2.2 requires strict positivity of each real dᵢ. The first conjunct after the witness binder implements that condition.",
+      "nonvacuity": "The identity diagonal satisfies the witness domain. Positive diagonal choices include it and arbitrary uniformly positive entries.",
+      "quantifiers": "One function d supplies all five diagonal entries. The target conjunct ∀ i, 0 < d i enforces positivity at every index.",
+      "scope_and_credit": "Convention 2.2 is the source of the orbit definition. A rational one-coordinate witness is a specialization used by the fixed proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The wraparound edge in Lean maps to (4,1), a paper nonedge. With i = j the condition is false and the entry is +1.",
+      "clause": "horn-coordinates",
+      "conclusion": "The same permutation sends Lean negative edges to paper negative nonedges and preserves the diagonal and every other sign.",
+      "definitions": "Convention 2.1 writes H = 2A(C₅) + I − J. Under (1,3,5,2,4), the adjacent Lean indices become nonedges of the paper cycle.",
+      "dependencies": "A variable permutation preserves the multiplier and sends a finite sum of squares to a finite sum of squares. The inverse gives preservation in both directions.",
+      "hypotheses": "Fin 5 addition is modulo five. The five listed paper labels are distinct and exhaust the vertices, giving a bijective relabeling.",
+      "nonvacuity": "Both signs occur. The Lean pair (0,1) maps to the paper pair (1,3), and every diagonal entry has sign +1.",
+      "quantifiers": "The function specifies Hᵢⱼ for every ordered pair i,j in Fin 5. The same vertex permutation is applied to both indices.",
+      "scope_and_credit": "The sign formula is the authors’ Convention 2.1. The coordinate permutation reconciles it with the frozen Lean matrix and the fixed proof matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the multiplier is one. For i = j the quadratic factor after expansion has the term Mᵢᵢxᵢ⁴.",
+      "clause": "parrilo-membership",
+      "conclusion": "Membership is exactly symmetry together with the finite real-polynomial sum-of-squares condition stated in the frozen definitions.",
+      "definitions": "Expansion by 2 sends Xᵢ to Xᵢ² and preserves coefficients and products. Applying it to the entire product gives the polynomial of equations (2) and (3).",
+      "dependencies": "The correspondence uses Mathlib real multivariate polynomials, expand 2 and IsSumSq. The two sums are the expansion of x◦² transposed times M times x◦².",
+      "hypotheses": "M.IsSymm is conjoined explicitly, as required by the domain S⁵ in equation (3). Polynomial variables and coefficients are over ℝ.",
+      "nonvacuity": "The zero matrix satisfies the base cone definition through the zero sum of squares. The Horn witness supplies a nonzero level-one example.",
+      "quantifiers": "The membership definition applies at each k in ℕ to a five-by-five real matrix. The double sum ranges over all ordered pairs of indices.",
+      "scope_and_credit": "Shen and Zhong give the Parrilo cone convention in equations (2) and (3). Section 9 has a separate coefficient hierarchy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the comparison is K₅⁽¹⁾ against K₅⁽⁰⁾. For r > 1 every k < r is at or before the predecessor.",
+      "clause": "exact-entry-level",
+      "conclusion": "Membership at r and nonmembership at r−1 give entry level exactly r. Conversely a minimum equal to r entails both membership tests with their displayed signs.",
+      "definitions": "The minimum is over nonnegative integer levels with DHD in the corresponding cone. Membership at r makes that index set nonempty.",
+      "dependencies": "A sum of squares stays a sum of squares when multiplied by Σᵢxᵢ². This gives each nesting step and extends exclusion to all earlier levels.",
+      "hypotheses": "Equation (3) gives the nested sequence of cones. The positivity guard gives a natural-number predecessor for the exclusion test.",
+      "nonvacuity": "The classical unscaled Horn example shows a nonempty difference at r = 1. The question asks for one such witness at each positive level.",
+      "quantifiers": "For each fixed r ≥ 1 both cone conditions are imposed on one existential witness d in the same scope.",
+      "scope_and_credit": "Section 15 first asks for attainment on the unshifted Horn orbit. Each such witness implies strict adjacent cone inclusion in dimension five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f56a2525ef0c84a5d3235dd40abccc2364b1f29a373bc0946b8bbcb454c2e596",
+  "repository": "lean4human/L4H-20261210-073521-9116-shen-zhong-2026-horn-orbit-entry-levels",
+  "reviewer_operation": "site-review-eaOwAgpT637H90RMZ63Flkv-IV43So05DffgPB1Yls4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target encode the entire first question in §15, supported by equations (2)–(3) and Conventions 2.1–2.2. The checked clauses cover the universal level and existential witness, strict positivity, unshifted congruence, the relabeled Horn signs, real symmetric cone membership and exact first entry. Nesting gives the equivalence with the minimum in the paper. Remark 8.2 and the end of §11 locate the same question. Theorem 8.1 supplies unbounded recurrence and the named prior formal solution supplies every prescribed level.",
+  "source_digest": "e08d99174ec47859846404b1cbd948167986caf10a49699ed58e894e02122c7d",
+  "target_id": "proposition"
+}
